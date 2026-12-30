@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAH-Net — Battery health from one partial charge</title>
+  <meta name="description" content="Watch one partial charge fold into a Hilbert grid. Explore the coverage mask and three layouts behind FAH-Net, a battery health study in Applied Energy.">
+  <meta name="theme-color" content="#070d0b">
+  <link rel="canonical" href="https://zhenwang-bit.github.io/FAH-Net/">
+  <meta property="og:site_name" content="FAH-Net">
+  <meta property="og:title" content="Empty is not zero. Reading battery health from one unfinished charge">
+  <meta property="og:description" content="A 75-second film and an interactive guide to the Fragment-Aware Hilbert Network.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhenwang-bit.github.io/FAH-Net/">
+  <meta property="og:image" content="https://zhenwang-bit.github.io/FAH-Net/assets/cover.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="A partly filled glass tube folds into a square Hilbert grid.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="curve" viewBox="0 0 32 32"><path d="M4 4V12H12V4H20H28V12H20V20H28V28H20H12V20H4V28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <a href="#film" class="skip">Skip to film</a>
+  <header class="wrap">
+    <a class="brand" href="#film" aria-label="FAH-Net film"><svg aria-hidden="true"><use href="#curve"/></svg>FAH-Net</a>
+    <span class="journal">Applied Energy</span>
+    <nav aria-label="Main">
+      <a class="explore-link" href="#explore">Explore layouts</a>
+      <a href="#paper">Citation</a>
+      <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S0306261926023263">Read paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="film" class="wrap" aria-labelledby="title">
+      <h1 class="sr" id="title">Empty is not zero. Reading battery health from one unfinished charge.</h1>
+      <div class="stage">
+        <video id="player" controls playsinline preload="none" poster="assets/cover.png" aria-label="Capillary, a silent film with English text and optional subtitles" src="assets/capillary.mp4">
+          <track label="English" kind="subtitles" srclang="en" src="captions/en.vtt">
+          <track label="简体中文" kind="subtitles" srclang="zh" src="captions/zh.vtt">
+          <a href="assets/capillary.mp4">Open the film</a>
+        </video>
+        <button class="cover" hidden type="button" aria-label="Play the 75-second film">
+          <img src="assets/cover.png" fetchpriority="high" alt="" width="1280" height="640">
+          <span class="play"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg>Play film <span>01:15</span></span>
+        </button>
+      </div>
+      <div class="toolbar">
+        <span class="film-label"><strong>Capillary</strong><span>Silent film</span></span>
+        <label class="subs" hidden>Subtitles
+          <select id="language" aria-label="Subtitle language">
+            <option value="">Off</option>
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+          </select>
+        </label>
+        <a class="download" href="assets/capillary.mp4" download="FAH-Net-Capillary.mp4" aria-label="Download MP4 video"><svg class="icon" aria-hidden="true"><use href="#down"/></svg><span>MP4</span></a>
+      </div>
+      <nav class="chapters" aria-label="Jump to a film chapter" hidden>
+        <button type="button" data-start="0"><span>00:00</span>Partial charge</button>
+        <button type="button" data-start="19"><span>00:19</span>SOC alignment</button>
+        <button type="button" data-start="36"><span>00:36</span>Hilbert fold</button>
+        <button type="button" data-start="52"><span>00:52</span>Three layouts</button>
+        <button type="button" data-start="62"><span>01:02</span>Fusion</button>
+      </nav>
+      <p id="play-error" role="alert" hidden>Playback unavailable. <a href="assets/capillary.mp4">Open the MP4 directly</a>.</p>
+    </section>
+    <section id="explore" class="wrap section" aria-labelledby="question">
+      <div class="intro">
+        <div>
+          <p class="kicker">Interactive · Synthetic data</p>
+          <h2 id="question">Can one partial charge reveal battery health?</h2>
+        </div>
+        <div class="bodycopy">
+          <p>A driver plugs in at 35% state of charge (SOC) and leaves at 68%. Outside that window, we have no measurements. A coverage mask keeps those gaps separate from actual zero readings.</p>
+          <p>The Fragment-Aware Hilbert Network (FAH-Net) aligns voltage, current and temperature on a shared SOC scale. The three layouts change which positions sit side by side while keeping the readings and mask intact.</p>
+        </div>
+      </div>
+      <div class="interactive" hidden>
+        <div class="controls">
+          <div class="window">
+            <p>Charge window</p>
+            <output id="window" for="start end">35% – 68%</output>
+          </div>
+          <div class="sliders">
+            <div class="track">
+              <div class="fill"></div>
+              <input aria-label="Starting state of charge in percent" type="range" id="start" min="0" max="100" value="35">
+              <input aria-label="Ending state of charge in percent" type="range" id="end" min="0" max="100" value="68">
+            </div>
+            <div class="ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+          <div class="presets">
+            <button type="button" id="short">Try 45–60%</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </div>
+        <div class="grids">
+          <figure><canvas width="640" height="640" aria-label="Hilbert curve coverage"></canvas><figcaption>Hilbert</figcaption></figure>
+          <figure><canvas width="640" height="640" aria-label="Serpentine coverage"></canvas><figcaption>Serpentine</figcaption></figure>
+          <figure><canvas width="640" height="640" aria-label="Raster coverage"></canvas><figcaption>Raster</figcaption></figure>
+        </div>
+        <div class="legend">
+          <output id="count" for="start end">338 of 1,024 grid positions covered</output>
+          <span class="scale">Lower voltage <i></i> Higher</span>
+          <span class="missing">No coverage</span>
+        </div>
+        <p class="hint">Move either handle to change the SOC range. Each grid uses the same 41 synthetic samples interpolated within that range. Brightness shows relative voltage.</p>
+      </div>
+      <noscript><img class="fallback" src="assets/fold.webp" alt="A partial charge folds into a Hilbert grid."></noscript>
+      <div class="note">
+        <h3>How the views come together</h3>
+        <p>The film’s valves illustrate fusion. The network makes four estimates from three layouts. Two branches use the Hilbert view, one uses serpentine and one uses raster. A learned gate weighs the four estimates using their values and the shape of the covered region. A final correction accounts for disagreement between branches. The liquid level is illustrative.</p>
+      </div>
+    </section>
+    <section id="paper" class="study">
+      <div class="wrap section">
+        <p class="kicker">The study · Applied Energy</p>
+        <h2><a href="https://doi.org/10.1016/j.apenergy.2026.129670">Battery state-of-health estimation from fragmented real-world charging records using state-of-charge-aligned Hilbert curve representations</a></h2>
+        <p class="authors">Zhen Wang, Yiding Li, Jiayi Sun, Yuening Zhang, Di Wu, Fengwei Liang, Peiwen Yu, Jiuchun Jiang and Wenwei Wang</p>
+        <p class="reference">Volume 431 · March 2027 · Article 129670</p>
+        <div class="actions">
+          <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S0306261926023263">Read paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="citation.bib" download="Wang-FAH-Net.bib">BibTeX <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="doi" href="https://doi.org/10.1016/j.apenergy.2026.129670">10.1016/j.apenergy.2026.129670</a>
+        </div>
+        <div class="note">
+          <h3>What the study measured</h3>
+          <div>
+            <p>The study covered 305 electric vehicles in three fleets. On 26 held-out vehicles from the main fleet, FAH-Net had a root mean square error of 1.196 percentage points of state of health, compared with 1.250 for the best baseline, a convolutional neural network.</p>
+            <p>The reference was an offline estimate derived from operating records. Establishing absolute capacity accuracy requires independent calibration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#film"><svg aria-hidden="true"><use href="#curve"/></svg>FAH-Net</a>
+    <a href="https://github.com/ZhenWang-BIT/FAH-Net">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+  </footer>
+</body>
+</html>

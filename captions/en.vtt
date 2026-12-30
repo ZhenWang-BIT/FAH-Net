@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:05.600
+A battery is charging. The level climbs the scale.
+
+00:00:06.000 --> 00:00:09.200
+Then the driver leaves, and it stops.
+
+00:00:10.600 --> 00:00:17.400
+Few charges run from empty to full.
+Each one fills a different stretch of the same scale.
+
+00:00:19.200 --> 00:00:22.800
+Up close, the record is only scattered samples.
+
+00:00:23.000 --> 00:00:27.400
+On a shared state-of-charge scale,
+the samples form a continuous column.
+
+00:00:28.600 --> 00:00:31.400
+And above it, the glass goes on.
+
+00:00:31.800 --> 00:00:35.400
+Nothing was measured here. Empty is not zero.
+
+00:00:37.000 --> 00:00:41.200
+Now let the tube lie down, turn after turn.
+
+00:00:42.000 --> 00:00:47.600
+As it folds, distant positions on the charge scale
+can become neighbours.
+
+00:00:49.200 --> 00:00:52.200
+The line becomes an image.
+
+00:00:53.200 --> 00:00:56.600
+Trace the grid back and forth, or fill it row by row.
+
+00:00:56.800 --> 00:01:00.800
+The same values now have different neighbours.
+
+00:01:02.200 --> 00:01:05.600
+Three layouts yield four estimates.
+Two come from the Hilbert view.
+
+00:01:05.800 --> 00:01:09.200
+A learned gate weighs the estimates
+using the pattern of coverage.
+
+00:01:10.400 --> 00:01:14.200
+A final correction gives the health estimate.
+The liquid level is illustrative.
